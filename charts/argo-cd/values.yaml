@@ -1829,6 +1829,8 @@ externalRedis:
   # -- The name of an existing secret with Redis (must contain key `redis-password`. And should contain `redis-username` if username is not `default`) and Sentinel credentials.
   # When it's set, the `externalRedis.username` and `externalRedis.password` parameters are ignored
   existingSecret: ""
+  # -- Key in the existing secret to use for Redis password (default to `redis-password` if not set but `existingSecret` is set)
+  existingSecretPasswordKey: ""
   # -- External Redis Secret annotations
   secretAnnotations: {}
 

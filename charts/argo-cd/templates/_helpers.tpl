@@ -303,7 +303,7 @@ secretKeyRef of env variable REDIS_PASSWORD
     {{- /* External Redis use case */ -}}
     {{- /* Secret is required when specifying existingSecret or a password, otherwise it is optional */ -}}
 name: {{ default "argocd-redis" .Values.externalRedis.existingSecret }}
-key: redis-password
+key: {{ default "redis-password" .Values.externalRedis.existingSecretPasswordKey }}
 optional: {{ if or .Values.externalRedis.existingSecret .Values.externalRedis.password }}false{{ else }}true{{ end }}
 
     {{- else if and .Values.redisSecretInit.enabled -}}
